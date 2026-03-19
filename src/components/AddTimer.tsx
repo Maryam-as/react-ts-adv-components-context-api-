@@ -3,13 +3,16 @@ import { useRef } from "react";
 import Button from "./UI/Button.tsx";
 import Form, { type FormHandle } from "./UI/Form.tsx";
 import Input from "./UI/Input.tsx";
+import { useTimersContext } from "../store/timers-context.tsx";
 
 export default function AddTimer() {
+  const { addTimer } = useTimersContext();
+
   const form = useRef<FormHandle>(null);
 
   function handleSaveTimer(data: unknown) {
     const extractedData = data as { name: string; duration: string };
-    console.log(extractedData);
+    addTimer({ name: extractedData.name, duration: +extractedData.duration });
     form.current?.clear();
   }
 
